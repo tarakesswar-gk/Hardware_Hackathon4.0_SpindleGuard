@@ -1,0 +1,203 @@
+# Firmware Documentation – SpindleGuard
+
+## 1. Overview
+
+The SpindleGuard firmware is developed using Arduino IDE and C++ for the ESP32-C3 microcontroller.
+
+It integrates motor control, vibration monitoring, electrical power monitoring and a web-based dashboard to provide spindle condition monitoring and diagnostics.
+
+The firmware also includes data logging, baseline training, fault detection and temperature estimation features.
+
+## 2. Hardware Platform
+
+| Component | Function |
+|---|---|
+| ESP32-C3 | Main controller and Wi-Fi communication |
+| A4988 Motor Driver | Stepper motor control |
+| MPU6050 / MPU6500 | Vibration and motion monitoring |
+| ACS712 | Current sensing |
+| OLED Display | Not used in this firmware version |
+| Wi-Fi Access Point | Wireless dashboard connectivity |
+
+## 3. Pin Configuration
+
+The firmware uses the following GPIO assignments:
+
+| ESP32-C3 GPIO | Connected Component | Function |
+|---|---|---|
+| GPIO 6 | A4988 STEP | Motor step signal |
+| GPIO 7 | A4988 DIR | Motor direction |
+| GPIO 10 | A4988 ENABLE | Motor driver enable |
+| GPIO 1 | ACS712 | Current measurement |
+| GPIO 4 | MPU6050 SDA | I2C data |
+| GPIO 5 | MPU6050 SCL | I2C clock |
+
+*Verify these connections against the actual hardware wiring before powering the system.*
+
+## 4. Software Requirements
+
+- Arduino IDE
+- ESP32 Arduino Board Package 3.x
+- C/C++ programming environment
+
+### Included Libraries
+
+The firmware uses the following built-in libraries:
+
+| Library | Purpose |
+|---|---|
+| Arduino.h | ESP32 programming functions |
+| Wire.h | I2C communication |
+| WiFi.h | Wireless connectivity |
+| WebServer.h | Web dashboard hosting |
+| Preferences.h | Persistent configuration storage |
+| math.h | Mathematical calculations |
+| time.h | Time synchronization |
+
+No additional external Arduino libraries are required by this firmware.
+
+## 5. Firmware Features
+
+### A. Motor Control
+
+- Stepper motor control through the A4988 driver.
+- Adjustable speed from 30 RPM to 300 RPM.
+- Controlled speed ramping.
+- Motor start and stop functionality.
+- Fault-latched motor shutdown.
+
+### B. Vibration Monitoring
+
+- MPU6050 / MPU6500 sensor communication.
+- Accelerometer data acquisition.
+- RMS vibration calculation.
+- Peak vibration calculation.
+- Crest factor calculation.
+- Frequency spectrum analysis.
+- Rotational speed estimation from vibration measurements.
+
+### C. Electrical Monitoring
+
+- ACS712-based current measurement.
+- Current sensor calibration.
+- Estimated electrical input power.
+- Energy tracking during motor operation.
+
+### D. Condition Assessment
+
+- Healthy operating baseline collection.
+- Monitoring across different speed ranges.
+- Abnormal-condition identification.
+- Health status indication.
+- Fault event logging.
+
+### E. Temperature Estimation
+
+- Uses electrical power and motor speed as model inputs.
+- Allows actual motor case temperature samples to be recorded.
+- Supports regression model training.
+- Includes validation error reporting.
+- Provides an estimated case temperature trend.
+
+**Note:** Temperature is estimated through a trained model. It is not directly measured by a temperature sensor.
+
+### F. Web Dashboard
+
+The ESP32 hosts a local web dashboard that provides:
+
+- Motor speed control.
+- Vibration monitoring.
+- Current and power readings.
+- Estimated temperature.
+- Condition assessment.
+- Fault history.
+- CSV export.
+- Calibration and model training controls.
+
+## 6. Wi-Fi Configuration
+
+The firmware creates its own Wi-Fi access point.
+
+Default configuration:
+
+| Parameter | Value |
+|---|---|
+| Wi-Fi Network | SpindleEdge |
+| Password | SpindleDemo26 |
+| Dashboard Address | http://192.168.4.1 |
+| Web Server Port | 80 |
+
+### Connecting to the Dashboard
+
+1. Power on the ESP32-C3.
+2. Open Wi-Fi settings on your mobile phone or laptop.
+3. Connect to the `SpindleEdge` network.
+4. Enter the password `SpindleDemo26`.
+5. Open a browser.
+6. Visit `http://192.168.4.1`.
+
+The SpindleGuard monitoring dashboard should appear.
+
+Change the default password before public or production deployment.
+
+## 7. Firmware Upload Instructions
+
+1. Open Arduino IDE.
+2. Install the ESP32 board package version 3.x.
+3. Connect the ESP32-C3 to your computer.
+4. Select the appropriate ESP32-C3 board.
+5. Select the correct COM port.
+6. Open `SpindleGuard.ino`.
+7. Verify the pin configuration.
+8. Compile the firmware.
+9. Upload it to the ESP32-C3.
+10. Connect to the device's Wi-Fi access point and open the dashboard.
+
+## 8. Dashboard Operations
+
+The dashboard supports the following operations:
+
+| Dashboard Section | Function |
+|---|---|
+| Motor Control | Start, stop and adjust motor speed |
+| Vibration Spectrum | View vibration frequency information |
+| Condition Assessment | View health status and baseline |
+| Fault History | View recorded abnormal events |
+| Calibration | Calibrate the current sensor |
+| Temperature Model | Record samples and train regression |
+| CSV Export | Download fault history |
+
+## 9. Data Storage
+
+The firmware uses ESP32 Preferences storage to retain:
+
+- Current sensor calibration.
+- Healthy vibration baseline.
+- Temperature training dataset.
+- Fault history.
+
+These records are stored in the ESP32's non-volatile storage.
+
+## 10. Safety and Limitations
+
+- This is an experimental prototype, not a safety-rated industrial controller.
+- The motor driver requires an appropriate current limit.
+- Verify all supply voltages and wiring before operation.
+- Use an independent physical motor-power cutoff.
+- Temperature values are model estimates, not direct measurements.
+- Sensor calibration and validation are required for reliable monitoring.
+- Do not use this prototype as the sole protection against machinery failure.
+
+## 11. Firmware File
+
+**Main firmware:** `SpindleGuard.ino`
+
+**Platform:** ESP32-C3
+
+**Programming Language:** C++
+
+**Development Environment:** Arduino IDE
+
+---
+
+**SpindleGuard – Affordable and Intelligent Spindle Condition Monitoring.**
